@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reminder Kesehatan</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <h1>Alarm</h1>
+  <p>Reminder Kesehatan</p>
+  <button class="add-btn" onclick="openForm()">＋</button>
+</header>
+
+<!-- ALARM LIST -->
+<section class="alarm-list" id="alarmList">
+
+  <!-- DEFAULT REMINDER (TIDAK DIHILANGKAN) -->
+  <div class="alarm-card">
+    <div>
+      <h2>💧 Minum Air</h2>
+      <span class="time">Setiap 2 Jam</span>
+    </div>
+    <label class="switch">
+      <input type="checkbox" onchange="toggleDefault('air', this)">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="alarm-card">
+    <div>
+      <h2>🏃 Olahraga</h2>
+      <span class="time">16.00</span>
+    </div>
+    <label class="switch">
+      <input type="checkbox" onchange="toggleDefault('olahraga', this)">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="alarm-card">
+    <div>
+      <h2>🌙 Waktu Tidur</h2>
+      <span class="time">22.00</span>
+    </div>
+    <label class="switch">
+      <input type="checkbox" onchange="toggleDefault('tidur', this)">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+</section>
+
+<!-- FORM TAMBAH REMINDER -->
+<div class="modal" id="formModal">
+  <div class="form-box">
+    <h3>Tambah Reminder</h3>
+
+    <input type="text" id="title" placeholder="Judul reminder">
+    <input type="time" id="time">
+
+    <button onclick="addReminder()">Simpan</button>
+    <button class="cancel" onclick="closeForm()">Batal</button>
+  </div>
+</div>
+
+<script src="index.js"></script>
+</body>
+</html>
